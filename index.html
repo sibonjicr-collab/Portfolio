@@ -7,13 +7,25 @@
     <title>Robert Sibonjic | Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/screenadaption.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
     <header>
         <h1>Robert Sibonjic</h1>
         <p>Business Information Technology Student</p>
 
-        <nav>
+        <button class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="navigation">
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
