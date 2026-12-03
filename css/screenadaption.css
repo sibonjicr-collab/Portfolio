@@ -127,3 +127,29 @@ img {
         padding: 10px 15px;
     }
 }
+
+/* Responsive card styling */
+@media screen and (max-width: 767px) {
+
+    .skill-group,
+    .projects-grid .project-card {
+        padding: 18px;
+    }
+
+    .project-tags {
+        gap: 6px;
+    }
+
+    .project-tags span {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .skill-group,
+    .projects-grid .project-card {
+        padding: 15px;
+    }
+}

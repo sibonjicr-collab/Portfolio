@@ -145,3 +145,94 @@ footer {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
 }
+
+
+/* Skill and project cards */
+.skill-group,
+.project-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* Project card layout */
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    flex-grow: 1;
+}
+
+/* Project technology tags */
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.project-tags span {
+    background-color: var(--background);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+/* Navigation transitions */
+nav a {
+    transition: color 0.2s ease;
+}
+
+/* Hover effects for supported devices */
+@media (hover: hover) and (pointer: fine) {
+
+    .skill-group:hover,
+    .project-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    nav a:hover {
+        color: var(--text);
+    }
+
+    .menu-toggle:hover {
+        border-color: var(--accent);
+    }
+}
+
+/* Keyboard accessibility */
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+    .skill-group,
+    .project-card,
+    nav a {
+        transition: none;
+    }
+
+    .skill-group:hover,
+    .project-card:hover {
+        transform: none;
+    }
+}
