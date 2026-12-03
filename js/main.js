@@ -1,3 +1,4 @@
+import { fetchRepositories } from "./github-api.js";
 
 // Navigation elements
 const menuToggle = document.getElementById("menu-toggle");
@@ -50,3 +51,28 @@ mobileScreen.addEventListener("change", () => {
 
 // Enable interactive navigation
 document.documentElement.classList.add("js-enabled");
+
+
+// Load GitHub repositories
+async function loadRepositories() {
+    try {
+        const repositories = await fetchRepositories();
+
+        console.log("GitHub repositories:", repositories);
+
+        console.table(
+            repositories.map((repository) => ({
+                Name: repository.name,
+                Language: repository.language || "Unknown",
+                Stars: repository.stargazers_count,
+                Forks: repository.forks_count
+            }))
+        );
+
+    } catch (error) {
+        console.error("Unable to load repositories:", error);
+    }
+}
+
+// Initialize GitHub data
+loadRepositories();
