@@ -1,4 +1,6 @@
 import { fetchRepositories } from "./github-api.js";
+import { renderProjects } from "./projects.js";
+import { fetchRepositories } from "./github-api.js";
 
 // Navigation elements
 const menuToggle = document.getElementById("menu-toggle");
@@ -52,27 +54,48 @@ mobileScreen.addEventListener("change", () => {
 // Enable interactive navigation
 document.documentElement.classList.add("js-enabled");
 
-
-// Load GitHub repositories
+// Load and display GitHub repositories
 async function loadRepositories() {
+    const status = document.getElementById("github-status");
+
+    const container = document.getElementById(
+        "github-projects-grid"
+    );
+
+    status.textContent = "Loading GitHub repositories...";
+    status.classList.remove("error");
+
+    container.setAttribute("aria-busy", "true");
+
     try {
         const repositories = await fetchRepositories();
 
-        console.log("GitHub repositories:", repositories);
+        renderProjects(repositories);
 
-        console.table(
-            repositories.map((repository) => ({
-                Name: repository.name,
-                Language: repository.language || "Unknown",
-                Stars: repository.stargazers_count,
-                Forks: repository.forks_count
-            }))
-        );
+        if (repositories.length === 0) {
+            status.textContent = "No public repositories found.";
+        } else {
+            status.textContent =
+                `${repositories.length} public ${
+                    repositories.length === 1
+                        ? "repository"
+                        : "repositories"
+                } loaded.`;
+        }
 
     } catch (error) {
+        status.textContent =
+            "Unable to load GitHub repositories. Please try again later.";
+
+        status.classList.add("error");
+
         console.error("Unable to load repositories:", error);
+
+    } finally {
+        container.setAttribute("aria-busy", "false");
     }
 }
 
 // Initialize GitHub data
 loadRepositories();
+

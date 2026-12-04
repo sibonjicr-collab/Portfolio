@@ -236,3 +236,48 @@ a:focus-visible {
         transform: none;
     }
 }
+
+
+/* GitHub repository section */
+.github-projects {
+    margin-top: 35px;
+}
+
+.github-status {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.github-status.error {
+    color: #f87171;
+}
+
+/* GitHub repository link */
+.project-link {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 20px;
+    padding: 8px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .project-link:hover {
+        background-color: var(--accent);
+        color: var(--background);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-link {
+        transition: none;
+    }
+}
