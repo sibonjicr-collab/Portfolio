@@ -1,6 +1,5 @@
 import { fetchRepositories } from "./github-api.js";
 import { renderProjects } from "./projects.js";
-import { fetchRepositories } from "./github-api.js";
 
 // Navigation elements
 const menuToggle = document.getElementById("menu-toggle");
