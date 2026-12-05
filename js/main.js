@@ -1,5 +1,6 @@
 import { fetchRepositories } from "./github-api.js";
 import { renderProjects } from "./projects.js";
+import { getLanguages, filterRepositories } from "./filters.js";
 
 // Navigation elements
 const menuToggle = document.getElementById("menu-toggle");
@@ -53,36 +54,119 @@ mobileScreen.addEventListener("change", () => {
 // Enable interactive navigation
 document.documentElement.classList.add("js-enabled");
 
+// Store loaded repositories
+let allRepositories = [];
+
+// Repository filter elements
+const searchInput = document.getElementById(
+    "repository-search"
+);
+
+const languageFilter = document.getElementById(
+    "language-filter"
+);
+
+const sortSelect = document.getElementById(
+    "repository-sort"
+);
+
+const resetButton = document.getElementById(
+    "reset-filters"
+);
+
+// Populate language filter
+function populateLanguageFilter() {
+    const languages = getLanguages(allRepositories);
+
+    languageFilter.replaceChildren(
+        new Option("All languages", "all")
+    );
+
+    languages.forEach((language) => {
+        const option = new Option(language, language);
+        languageFilter.appendChild(option);
+    });
+}
+
+// Apply search, filter and sorting
+function updateProjects() {
+    const filteredRepositories = filterRepositories(
+        allRepositories,
+        searchInput.value,
+        languageFilter.value,
+        sortSelect.value
+    );
+
+    renderProjects(filteredRepositories);
+
+    const status = document.getElementById(
+        "github-status"
+    );
+
+    if (filteredRepositories.length === 0) {
+        status.textContent = "No matching repositories found.";
+    } else {
+        status.textContent =
+            `Showing ${filteredRepositories.length} ` +
+            `of ${allRepositories.length} repositories.`;
+    }
+}
+
+// Filter event listeners
+searchInput.addEventListener("input", updateProjects);
+
+languageFilter.addEventListener("change", updateProjects);
+
+sortSelect.addEventListener("change", updateProjects);
+
+// Reset all filters
+resetButton.addEventListener("click", () => {
+    searchInput.value = "";
+    languageFilter.value = "all";
+    sortSelect.value = "name";
+
+    updateProjects();
+});
+
 // Load and display GitHub repositories
 async function loadRepositories() {
-    const status = document.getElementById("github-status");
+    const status = document.getElementById(
+        "github-status"
+    );
 
     const container = document.getElementById(
         "github-projects-grid"
+    );
+
+    const controls = document.getElementById(
+        "repository-controls"
     );
 
     status.textContent = "Loading GitHub repositories...";
     status.classList.remove("error");
 
     container.setAttribute("aria-busy", "true");
+    controls.hidden = true;
 
     try {
-        const repositories = await fetchRepositories();
+        allRepositories = await fetchRepositories();
 
-        renderProjects(repositories);
+        populateLanguageFilter();
 
-        if (repositories.length === 0) {
-            status.textContent = "No public repositories found.";
-        } else {
+        if (allRepositories.length === 0) {
+            renderProjects([]);
+
             status.textContent =
-                `${repositories.length} public ${
-                    repositories.length === 1
-                        ? "repository"
-                        : "repositories"
-                } loaded.`;
+                "No public repositories found.";
+        } else {
+            controls.hidden = false;
+
+            updateProjects();
         }
 
     } catch (error) {
+        renderProjects([]);
+
         status.textContent =
             "Unable to load GitHub repositories. Please try again later.";
 
@@ -97,4 +181,5 @@ async function loadRepositories() {
 
 // Initialize GitHub data
 loadRepositories();
+
 

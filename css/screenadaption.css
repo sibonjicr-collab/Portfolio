@@ -153,3 +153,24 @@ img {
         padding: 15px;
     }
 }
+
+/* Responsive repository filters */
+@media screen and (max-width: 1024px) {
+
+    .repository-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 767px) {
+
+    .repository-controls {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 15px;
+        gap: 12px;
+    }
+
+    #reset-filters {
+        width: 100%;
+    }
+}
