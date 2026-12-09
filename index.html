@@ -116,6 +116,18 @@
         development projects on GitHub.
     </p>
 
+
+    <div class="github-toolbar">
+    <button id="refresh-repositories" type="button">
+        Refresh repositories
+    </button>
+
+    <p id="cache-status"
+       class="cache-status"
+       role="status">
+    </p>
+</div>
+    
     <div id="repository-controls"
          class="repository-controls"
          hidden>
@@ -167,6 +179,23 @@
          class="projects-grid"
          aria-busy="true">
     </div>
+
+    <div id="pagination" class="pagination" hidden>
+
+    <button id="previous-page" type="button">
+        Previous
+    </button>
+
+    <span id="page-info" aria-live="polite">
+        Page 1 of 1
+    </span>
+
+    <button id="next-page" type="button">
+        Next
+    </button>
+
+</div>
+
 </div>
 
 

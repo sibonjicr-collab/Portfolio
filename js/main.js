@@ -54,10 +54,14 @@ mobileScreen.addEventListener("change", () => {
 // Enable interactive navigation
 document.documentElement.classList.add("js-enabled");
 
-// Store loaded repositories
-let allRepositories = [];
 
-// Repository filter elements
+// Repository state
+let allRepositories = [];
+let currentPage = 1;
+
+const PAGE_SIZE = 4;
+
+// Filter elements
 const searchInput = document.getElementById(
     "repository-search"
 );
@@ -74,8 +78,35 @@ const resetButton = document.getElementById(
     "reset-filters"
 );
 
+// Refresh elements
+const refreshButton = document.getElementById(
+    "refresh-repositories"
+);
+
+const cacheStatus = document.getElementById(
+    "cache-status"
+);
+
+// Pagination elements
+const pagination = document.getElementById(
+    "pagination"
+);
+
+const previousButton = document.getElementById(
+    "previous-page"
+);
+
+const nextButton = document.getElementById(
+    "next-page"
+);
+
+const pageInfo = document.getElementById(
+    "page-info"
+);
+
 // Populate language filter
 function populateLanguageFilter() {
+    const selectedLanguage = languageFilter.value;
     const languages = getLanguages(allRepositories);
 
     languageFilter.replaceChildren(
@@ -83,12 +114,29 @@ function populateLanguageFilter() {
     );
 
     languages.forEach((language) => {
-        const option = new Option(language, language);
-        languageFilter.appendChild(option);
+        languageFilter.appendChild(
+            new Option(language, language)
+        );
     });
+
+    languageFilter.value =
+        languages.includes(selectedLanguage)
+            ? selectedLanguage
+            : "all";
 }
 
-// Apply search, filter and sorting
+// Update pagination controls
+function updatePagination(totalPages) {
+    pagination.hidden = totalPages <= 1;
+
+    pageInfo.textContent =
+        `Page ${currentPage} of ${totalPages}`;
+
+    previousButton.disabled = currentPage <= 1;
+    nextButton.disabled = currentPage >= totalPages;
+}
+
+// Filter and display repositories
 function updateProjects() {
     const filteredRepositories = filterRepositories(
         allRepositories,
@@ -97,39 +145,88 @@ function updateProjects() {
         sortSelect.value
     );
 
-    renderProjects(filteredRepositories);
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filteredRepositories.length / PAGE_SIZE)
+    );
+
+    currentPage = Math.min(currentPage, totalPages);
+
+    const startIndex = (currentPage - 1) * PAGE_SIZE;
+    const endIndex = startIndex + PAGE_SIZE;
+
+    const visibleRepositories =
+        filteredRepositories.slice(startIndex, endIndex);
+
+    renderProjects(visibleRepositories);
+
+    updatePagination(totalPages);
 
     const status = document.getElementById(
         "github-status"
     );
 
     if (filteredRepositories.length === 0) {
-        status.textContent = "No matching repositories found.";
+        status.textContent =
+            "No matching repositories found.";
     } else {
         status.textContent =
-            `Showing ${filteredRepositories.length} ` +
-            `of ${allRepositories.length} repositories.`;
+            `Showing ${startIndex + 1}–` +
+            `${startIndex + visibleRepositories.length} ` +
+            `of ${filteredRepositories.length} ` +
+            `matching repositories ` +
+            `(${allRepositories.length} total).`;
     }
 }
 
-// Filter event listeners
-searchInput.addEventListener("input", updateProjects);
+// Reset page when filters change
+function handleFilterChange() {
+    currentPage = 1;
+    updateProjects();
+}
 
-languageFilter.addEventListener("change", updateProjects);
+searchInput.addEventListener(
+    "input",
+    handleFilterChange
+);
 
-sortSelect.addEventListener("change", updateProjects);
+languageFilter.addEventListener(
+    "change",
+    handleFilterChange
+);
 
-// Reset all filters
+sortSelect.addEventListener(
+    "change",
+    handleFilterChange
+);
+
+// Reset filters
 resetButton.addEventListener("click", () => {
     searchInput.value = "";
     languageFilter.value = "all";
     sortSelect.value = "name";
 
-    updateProjects();
+    handleFilterChange();
 });
 
-// Load and display GitHub repositories
-async function loadRepositories() {
+// Previous page
+previousButton.addEventListener("click", () => {
+    if (currentPage > 1) {
+        currentPage--;
+        updateProjects();
+    }
+});
+
+// Next page
+nextButton.addEventListener("click", () => {
+    if (!nextButton.disabled) {
+        currentPage++;
+        updateProjects();
+    }
+});
+
+// Load GitHub repositories
+async function loadRepositories(forceRefresh = false) {
     const status = document.getElementById(
         "github-status"
     );
@@ -145,22 +242,50 @@ async function loadRepositories() {
     status.textContent = "Loading GitHub repositories...";
     status.classList.remove("error");
 
+    cacheStatus.textContent = "";
+    cacheStatus.classList.remove("warning");
+
     container.setAttribute("aria-busy", "true");
+
+    refreshButton.disabled = true;
+    refreshButton.textContent = "Loading...";
+
     controls.hidden = true;
+    pagination.hidden = true;
 
     try {
-        allRepositories = await fetchRepositories();
+        const result = await fetchRepositories(
+            forceRefresh
+        );
+
+        allRepositories = result.repositories;
+        currentPage = 1;
 
         populateLanguageFilter();
+
+        if (result.source === "cache") {
+            cacheStatus.textContent =
+                "Loaded from local cache.";
+
+        } else if (result.source === "fallback") {
+            cacheStatus.textContent =
+                "GitHub unavailable. Showing cached data.";
+
+            cacheStatus.classList.add("warning");
+
+        } else {
+            cacheStatus.textContent =
+                "Loaded from GitHub API.";
+        }
 
         if (allRepositories.length === 0) {
             renderProjects([]);
 
             status.textContent =
                 "No public repositories found.";
+
         } else {
             controls.hidden = false;
-
             updateProjects();
         }
 
@@ -168,18 +293,29 @@ async function loadRepositories() {
         renderProjects([]);
 
         status.textContent =
-            "Unable to load GitHub repositories. Please try again later.";
+            "Unable to load GitHub repositories. " +
+            "Please try again later.";
 
         status.classList.add("error");
 
-        console.error("Unable to load repositories:", error);
+        console.error(
+            "Unable to load repositories:",
+            error
+        );
 
     } finally {
         container.setAttribute("aria-busy", "false");
+
+        refreshButton.disabled = false;
+        refreshButton.textContent =
+            "Refresh repositories";
     }
 }
 
-// Initialize GitHub data
+// Manual refresh
+refreshButton.addEventListener("click", () => {
+    loadRepositories(true);
+});
+
+// Initialize repositories
 loadRepositories();
-
-
