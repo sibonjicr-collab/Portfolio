@@ -327,10 +327,14 @@ async function loadRepositories(forceRefresh = false) {
     }
 }
 
-// Manual refresh
 refreshButton.addEventListener("click", () => {
     loadRepositories(true);
 });
 
-// Initialize repositories
-loadRepositories();
+if (document.readyState === "complete") {
+    loadRepositories();
+} else {
+    window.addEventListener("load", () => {
+        loadRepositories();
+    }, { once: true });
+}
