@@ -201,3 +201,46 @@ img {
         font-size: 12px;
     }
 }
+
+/* Responsive statistics */
+@media screen and (max-width: 767px) {
+
+    .statistics-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 28px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .chart-card {
+        padding: 18px;
+    }
+
+    .chart-container {
+        height: 280px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .statistics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stat-card h3 {
+        font-size: 26px;
+    }
+
+    .chart-container {
+        height: 240px;
+    }
+}

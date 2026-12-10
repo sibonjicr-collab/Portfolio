@@ -8,6 +8,12 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/screenadaption.css">
     <script type="module" src="js/main.js"></script>
+    
+    <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"
+    defer>
+</script>
+
 </head>
 <body>
     <header>
@@ -30,6 +36,7 @@
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
+            <a href="#statistics">Statistics</a>
         </nav>
     </header>
 
@@ -219,6 +226,60 @@
         </article>
 
     </div>
+</section>
+
+<section id="statistics">
+
+    <h2>GitHub Statistics</h2>
+
+    <p>
+        An overview of my public repositories
+        and development activity.
+    </p>
+
+    <div id="statistics-content" hidden>
+
+        <div class="statistics-grid">
+
+            <article class="stat-card">
+                <h3 id="total-repositories">0</h3>
+                <p>Repositories</p>
+            </article>
+
+            <article class="stat-card">
+                <h3 id="total-stars">0</h3>
+                <p>Total Stars</p>
+            </article>
+
+            <article class="stat-card">
+                <h3 id="total-forks">0</h3>
+                <p>Total Forks</p>
+            </article>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>Repository Languages</h3>
+
+            <div class="chart-container">
+                <canvas
+                    id="language-chart"
+                    role="img"
+                    aria-label="Repository language distribution">
+                </canvas>
+            </div>
+
+            <p id="language-summary"></p>
+
+        </div>
+
+    </div>
+
+    <p id="statistics-status" role="status">
+        Loading statistics...
+    </p>
+
 </section>
 
         <section id="contact">

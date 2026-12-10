@@ -1,6 +1,7 @@
 import { fetchRepositories } from "./github-api.js";
 import { renderProjects } from "./projects.js";
 import { getLanguages, filterRepositories } from "./filters.js";
+import { renderStatistics } from "./statistics.js";
 
 // Navigation elements
 const menuToggle = document.getElementById("menu-toggle");
@@ -241,6 +242,13 @@ async function loadRepositories(forceRefresh = false) {
 
     status.textContent = "Loading GitHub repositories...";
     status.classList.remove("error");
+    
+    const statisticsStatus = document.getElementById(
+        "statistics-status"
+    );
+
+    statisticsStatus.hidden = false;
+    statisticsStatus.textContent = "Loading statistics...";
 
     cacheStatus.textContent = "";
     cacheStatus.classList.remove("warning");
@@ -262,6 +270,8 @@ async function loadRepositories(forceRefresh = false) {
         currentPage = 1;
 
         populateLanguageFilter();
+        
+        renderStatistics(allRepositories);
 
         if (result.source === "cache") {
             cacheStatus.textContent =
@@ -280,6 +290,11 @@ async function loadRepositories(forceRefresh = false) {
 
         if (allRepositories.length === 0) {
             renderProjects([]);
+        
+            renderStatistics([]);
+
+            statisticsStatus.textContent =
+                "Unable to load repository statistics.";
 
             status.textContent =
                 "No public repositories found.";
