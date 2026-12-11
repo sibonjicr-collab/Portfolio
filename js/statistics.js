@@ -1,13 +1,11 @@
 
-// Store the current chart instance
 let languageChart = null;
 
-// Chart colors
 const CHART_COLORS = [
     "#2dd4bf",
     "#60a5fa",
-    "#a78bfa",
     "#fbbf24",
+    "#a78bfa",
     "#f87171",
     "#34d399",
     "#fb923c",
@@ -16,40 +14,24 @@ const CHART_COLORS = [
 
 // Calculate repository statistics
 export function calculateStatistics(repositories) {
-    const totalRepositories = repositories.length;
-
-    const totalStars = repositories.reduce(
-        (sum, repository) =>
-            sum + repository.stargazers_count,
-        0
-    );
-
-    const totalForks = repositories.reduce(
-        (sum, repository) =>
-            sum + repository.forks_count,
-        0
-    );
-
-    const languages = new Map();
-
-    repositories.forEach((repository) => {
-        const language = repository.language || "Unknown";
-
-        languages.set(
-            language,
-            (languages.get(language) || 0) + 1
-        );
-    });
-
     return {
-        totalRepositories,
-        totalStars,
-        totalForks,
-        languages
+        totalRepositories: repositories.length,
+
+        totalStars: repositories.reduce(
+            (sum, repository) =>
+                sum + repository.stargazers_count,
+            0
+        ),
+
+        totalForks: repositories.reduce(
+            (sum, repository) =>
+                sum + repository.forks_count,
+            0
+        )
     };
 }
 
-// Render language chart
+// Render language distribution
 function renderLanguageChart(languages) {
     const canvas = document.getElementById(
         "language-chart"
@@ -59,22 +41,52 @@ function renderLanguageChart(languages) {
         "language-summary"
     );
 
-    const labels = [...languages.keys()];
-    const values = [...languages.values()];
+    const container = canvas.parentElement;
 
-    summary.textContent = labels.map(
-        (language, index) =>
-            `${language}: ${values[index]}`
-    ).join(" | ");
-
-    // Remove previous chart before creating a new one
     if (languageChart) {
         languageChart.destroy();
         languageChart = null;
     }
 
+    const sortedLanguages = Object.entries(
+        languages
+    ).filter(
+        ([language, bytes]) => bytes > 0
+    ).sort(
+        (a, b) => b[1] - a[1]
+    );
+
+    const labels = sortedLanguages.map(
+        ([language]) => language
+    );
+
+    const values = sortedLanguages.map(
+        ([language, bytes]) => bytes
+    );
+
+    const total = values.reduce(
+        (sum, bytes) => sum + bytes,
+        0
+    );
+
+    if (total === 0) {
+        container.hidden = true;
+        summary.textContent =
+            "No language data available.";
+        return;
+    }
+
+    summary.textContent = sortedLanguages.map(
+        ([language, bytes]) => {
+            const percentage =
+                (bytes / total * 100).toFixed(1);
+
+            return `${language}: ${percentage}%`;
+        }
+    ).join(" | ");
+
     if (typeof window.Chart !== "function") {
-        canvas.hidden = true;
+        container.hidden = true;
 
         summary.textContent +=
             " — Chart visualization unavailable.";
@@ -82,6 +94,7 @@ function renderLanguageChart(languages) {
         return;
     }
 
+    container.hidden = false;
     canvas.hidden = false;
 
     const styles = getComputedStyle(
@@ -100,7 +113,7 @@ function renderLanguageChart(languages) {
         type: "doughnut",
 
         data: {
-            labels: labels,
+            labels,
 
             datasets: [{
                 data: values,
@@ -142,19 +155,15 @@ function renderLanguageChart(languages) {
                 tooltip: {
                     callbacks: {
                         label: function(context) {
-                            const value = context.raw;
-
-                            const total = values.reduce(
-                                (sum, number) => sum + number,
-                                0
-                            );
+                            const bytes = context.raw;
 
                             const percentage =
-                                (value / total * 100)
+                                (bytes / total * 100)
                                     .toFixed(1);
 
                             return `${context.label}: ` +
-                                `${value} (${percentage}%)`;
+                                `${percentage}% ` +
+                                `(${bytes.toLocaleString()} bytes)`;
                         }
                     }
                 }
@@ -163,8 +172,11 @@ function renderLanguageChart(languages) {
     });
 }
 
-// Render all statistics
-export function renderStatistics(repositories) {
+// Render repository statistics
+export function renderStatistics(
+    repositories,
+    languages = {}
+) {
     const content = document.getElementById(
         "statistics-content"
     );
@@ -188,7 +200,9 @@ export function renderStatistics(repositories) {
         return;
     }
 
-    const statistics = calculateStatistics(repositories);
+    const statistics = calculateStatistics(
+        repositories
+    );
 
     document.getElementById(
         "total-repositories"
@@ -205,5 +219,5 @@ export function renderStatistics(repositories) {
     content.hidden = false;
     status.hidden = true;
 
-    renderLanguageChart(statistics.languages);
+    renderLanguageChart(languages);
 }

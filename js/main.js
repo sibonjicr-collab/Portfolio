@@ -2,6 +2,7 @@ import { fetchRepositories } from "./github-api.js";
 import { renderProjects } from "./projects.js";
 import { getLanguages, filterRepositories } from "./filters.js";
 import { renderStatistics } from "./statistics.js";
+import { fetchLanguages } from "./languages.js";
 
 // Navigation elements
 const menuToggle = document.getElementById("menu-toggle");
@@ -271,7 +272,30 @@ async function loadRepositories(forceRefresh = false) {
 
         populateLanguageFilter();
         
-        renderStatistics(allRepositories);
+    try {
+    const languages = await fetchLanguages(
+        allRepositories,
+        forceRefresh
+    );
+
+    renderStatistics(
+        allRepositories,
+        languages
+    );
+
+} catch (error) {
+    console.warn(
+        "Language statistics unavailable:",
+        error
+    );
+
+    renderStatistics(allRepositories, {});
+
+    document.getElementById(
+        "language-summary"
+    ).textContent =
+        "Unable to load language distribution.";
+}
 
         if (result.source === "cache") {
             cacheStatus.textContent =
