@@ -221,3 +221,31 @@ export function renderStatistics(
 
     renderLanguageChart(languages);
 }
+
+// Update chart colors after a theme change
+export function updateChartTheme() {
+    if (!languageChart) {
+        return;
+    }
+
+    const styles = getComputedStyle(
+        document.documentElement
+    );
+
+    const textColor = styles
+        .getPropertyValue("--text")
+        .trim();
+
+    const surfaceColor = styles
+        .getPropertyValue("--surface")
+        .trim();
+
+    languageChart.options.plugins.legend.labels.color =
+        textColor;
+
+    languageChart.data.datasets.forEach((dataset) => {
+        dataset.borderColor = surfaceColor;
+    });
+
+    languageChart.update("none");
+}

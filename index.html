@@ -6,6 +6,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Robert Sibonjic | Portfolio</title>
+    <script>
+    (() => {
+        let savedTheme = null;
+
+        try {
+            savedTheme = localStorage.getItem(
+                "portfolio-theme"
+            );
+        } catch (error) {
+            console.warn("Theme storage unavailable.");
+        }
+
+        const systemTheme = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+        ).matches ? "dark" : "light";
+
+        const theme =
+            savedTheme === "dark" ||
+            savedTheme === "light"
+                ? savedTheme
+                : systemTheme;
+
+        document.documentElement.dataset.theme = theme;
+    })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/screenadaption.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
@@ -13,6 +38,17 @@
 </head>
 <body>
     <header>
+    <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to light mode"
+        hidden>
+
+        <span id="theme-icon" aria-hidden="true">☀</span>
+        <span id="theme-label">Light Mode</span>
+
+    </button>
         <h1>Robert Sibonjic</h1>
         <p>Business Information Technology Student</p>
 

@@ -1,5 +1,5 @@
 
-/* Color variables */
+/* Dark theme */
 :root {
     --background: #0f172a;
     --surface: #1e293b;
@@ -7,6 +7,26 @@
     --text-secondary: #94a3b8;
     --accent: #2dd4bf;
     --border: #334155;
+    --error: #f87171;
+    --warning: #fbbf24;
+    --shadow: rgba(0, 0, 0, 0.2);
+
+    color-scheme: dark;
+}
+
+/* Light theme */
+:root[data-theme="light"] {
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --accent: #0f766e;
+    --border: #cbd5e1;
+    --error: #b91c1c;
+    --warning: #92400e;
+    --shadow: rgba(15, 23, 42, 0.1);
+
+    color-scheme: light;
 }
 
 /* Global styles */
@@ -514,4 +534,113 @@ a:focus-visible {
 
 .chart-container[hidden] {
     display: none;
+}
+
+
+/* Theme switcher */
+header {
+    position: relative;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background-color: var(--background);
+    color: var(--accent);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    padding: 10px 15px;
+    font: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.theme-toggle[hidden] {
+    display: none;
+}
+
+#theme-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Theme transitions */
+body,
+header,
+footer,
+.skill-group,
+.project-card,
+.stat-card,
+.chart-card,
+.repository-controls {
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Theme-dependent status colors */
+.github-status.error {
+    color: var(--error);
+}
+
+.cache-status.warning {
+    color: var(--warning);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .theme-toggle:hover {
+        border-color: var(--accent);
+    }
+
+    .skill-group:hover,
+    .project-card:hover {
+        box-shadow: 0 8px 20px var(--shadow);
+    }
+}
+
+/* Preserve existing card animations */
+.skill-group,
+.project-card {
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body,
+    header,
+    footer,
+    .skill-group,
+    .project-card,
+    .stat-card,
+    .chart-card,
+    .repository-controls,
+    .theme-toggle {
+        transition: none;
+    }
 }

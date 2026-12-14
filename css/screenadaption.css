@@ -244,3 +244,26 @@ img {
         height: 240px;
     }
 }
+
+/* Responsive theme switcher */
+@media screen and (max-width: 767px) {
+
+    .theme-toggle {
+        position: static;
+        margin: 0 0 15px auto;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    #theme-icon {
+        font-size: 18px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .theme-toggle {
+        margin-bottom: 20px;
+        min-height: 44px;
+    }
+}

@@ -1,8 +1,20 @@
 import { fetchRepositories } from "./github-api.js";
 import { renderProjects } from "./projects.js";
 import { getLanguages, filterRepositories } from "./filters.js";
-import { renderStatistics } from "./statistics.js";
+import {
+    renderStatistics,
+    updateChartTheme
+} from "./statistics.js";
 import { fetchLanguages } from "./languages.js";
+import { initializeTheme } from "./theme.js";
+
+// Update chart when the theme changes
+document.addEventListener("themechange", () => {
+    updateChartTheme();
+});
+
+// Initialize theme switcher
+initializeTheme();
 
 // Navigation elements
 const menuToggle = document.getElementById("menu-toggle");
