@@ -267,3 +267,12 @@ img {
         min-height: 44px;
     }
 }
+
+@media screen and (min-width: 768px)
+    and (max-width: 1024px) {
+
+    .theme-toggle {
+        position: static;
+        margin: 0 0 15px auto;
+    }
+}
