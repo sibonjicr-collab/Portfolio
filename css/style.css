@@ -648,29 +648,21 @@ footer,
 
 /* Accessible skip navigation */
 .skip-link {
-    position: absolute;
-    top: -100px;
+    position: fixed;
+    top: 15px;
     left: 15px;
-    z-index: 1000;
-
+    z-index: 9999;
+    transform: translateY(-200%);
     background-color: var(--surface);
     color: var(--accent);
-
     padding: 12px 20px;
     border: 2px solid var(--accent);
     border-radius: 6px;
-
     text-decoration: none;
 }
 
 .skip-link:focus {
-    top: 15px;
-}
-
-.project-card,
-.skill-group,
-.chart-card,
-.stat-card {
-    min-width: 0;
-    overflow-wrap: anywhere;
+    transform: translateY(0);
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
 }
