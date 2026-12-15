@@ -78,12 +78,12 @@
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
             <a href="#statistics">Statistics</a>
+            <a href="#contact">Contact</a>
         </nav>
     </header>
 
-    <main id="main-content" tabindex="-1"></main>
+    <main id="main-content" tabindex="-1">
         <section id="about">
             <h2>About Me</h2>
             <p>
@@ -156,93 +156,124 @@
                 <span>Frontend</span>
                 <span>Team Project</span>
             </div>
+        </article>
 
-    
-<div class="github-projects">
-    <h3>GitHub Repositories</h3>
+        <article class="project-card">
+            <h3>Personal Portfolio</h3>
 
-    <p>
-        Explore my public repositories and latest
-        development projects on GitHub.
-    </p>
+            <p>
+                A personal website showcasing my skills,
+                academic projects and interests in
+                information technology.
+            </p>
 
-
-    <div class="github-toolbar">
-    <button id="refresh-repositories" type="button">
-        Refresh repositories
-    </button>
-
-    <p id="cache-status"
-       class="cache-status"
-       role="status">
-    </p>
-</div>
-    
-    <div id="repository-controls"
-         class="repository-controls"
-         hidden>
-
-        <div class="filter-group">
-            <label for="repository-search">
-                Search repositories
-            </label>
-
-            <input
-                type="search"
-                id="repository-search"
-                placeholder="Search by name or description..."
-            >
-        </div>
-
-        <div class="filter-group">
-            <label for="language-filter">Language</label>
-
-            <select id="language-filter">
-                <option value="all">All languages</option>
-            </select>
-        </div>
-
-        <div class="filter-group">
-            <label for="repository-sort">Sort by</label>
-
-            <select id="repository-sort">
-                <option value="name">Name (A-Z)</option>
-                <option value="stars">Most stars</option>
-                <option value="updated">Recently updated</option>
-            </select>
-        </div>
-
-        <button id="reset-filters" type="button">
-            Reset filters
-        </button>
+            <div class="project-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>GitHub Pages</span>
+            </div>
+        </article>
 
     </div>
 
-    <p id="github-status"
-       class="github-status"
-       role="status"
-       aria-live="polite">
-        Loading GitHub repositories...
-    </p>
+    <div class="github-projects">
+        <h3>GitHub Repositories</h3>
 
-    <div id="github-projects-grid"
-         class="projects-grid"
-         aria-busy="true">
+        <p>
+            Explore my public repositories and latest
+            development projects on GitHub.
+        </p>
+
+        <div class="github-toolbar">
+            <button id="refresh-repositories" type="button">
+                Refresh repositories
+            </button>
+
+            <p id="cache-status"
+               class="cache-status"
+               role="status">
+            </p>
+        </div>
+
+        <div id="repository-controls"
+             class="repository-controls"
+             hidden>
+
+            <div class="filter-group">
+                <label for="repository-search">
+                    Search repositories
+                </label>
+
+                <input
+                    type="search"
+                    id="repository-search"
+                    placeholder="Search by name or description..."
+                >
+            </div>
+
+            <div class="filter-group">
+                <label for="language-filter">
+                    Language
+                </label>
+
+                <select id="language-filter">
+                    <option value="all">
+                        All languages
+                    </option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="repository-sort">
+                    Sort by
+                </label>
+
+                <select id="repository-sort">
+                    <option value="name">Name (A-Z)</option>
+                    <option value="stars">Most stars</option>
+                    <option value="updated">Recently updated</option>
+                </select>
+            </div>
+
+            <button id="reset-filters" type="button">
+                Reset filters
+            </button>
+
+        </div>
+
+        <p id="github-status"
+           class="github-status"
+           role="status"
+           aria-live="polite">
+            Loading GitHub repositories...
+        </p>
+
+        <div id="github-projects-grid"
+             class="projects-grid"
+             aria-busy="true">
+        </div>
+
+        <div id="pagination"
+             class="pagination"
+             hidden>
+
+            <button id="previous-page" type="button">
+                Previous
+            </button>
+
+            <span id="page-info" aria-live="polite">
+                Page 1 of 1
+            </span>
+
+            <button id="next-page" type="button">
+                Next
+            </button>
+
+        </div>
+
     </div>
-
-    <div id="pagination" class="pagination" hidden>
-
-    <button id="previous-page" type="button">
-        Previous
-    </button>
-
-    <span id="page-info" aria-live="polite">
-        Page 1 of 1
-    </span>
-
-    <button id="next-page" type="button">
-        Next
-    </button>
+</section>
 
 </div>
 
