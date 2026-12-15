@@ -14,7 +14,7 @@ img {
 @media screen and (max-width: 1024px) {
 
     main {
-        padding: 20px 30px;
+        padding: 25px 30px;
     }
 
     .skills-grid {
@@ -46,7 +46,7 @@ img {
     }
 
     main {
-        padding: 15px;
+        padding: 20px 24px;
     }
 
     section {
@@ -96,7 +96,7 @@ img {
     }
 
     main {
-        padding: 12px;
+        padding: 15px 20px;
     }
 
     footer {

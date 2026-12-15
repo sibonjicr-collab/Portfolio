@@ -76,9 +76,10 @@ nav a {
 
 /* Main content */
 main {
-    max-width: 1000px;
+    max-width: 1200px;
+    width: 100%;
     margin: 0 auto;
-    padding: 20px;
+    padding: 30px 40px;
 }
 
 section {
